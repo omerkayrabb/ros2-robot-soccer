@@ -1,0 +1,43 @@
+# Settings of one robot. Every line can also be given on the command line, for example: shoot:=0.65
+robot: robot6            # rigid body name in the camera system (ours: robot6, the black Kobuki on pi1)
+role: striker            # striker, keeper or defender
+attack: east             # the goal we attack: east (+x) or west
+teammates: []            # rigid body names of our other robots, for example [robot4, robot5]
+
+# speeds
+speed: 0.65              # [m/s] driving to the ball or to a point          (at most 0.70)
+dribble: 0.55            # [m/s] pushing the ball towards their goal
+shoot: 0.70              # [m/s] the shot (Kobuki top speed)                 (at most 0.70)
+turn: 3.0                # [rad/s] largest turning rate                      (at most 4.0)
+planner: dwa             # dwa = dynamic window approach, potential = potential function of chapter 5
+
+# ball and robot
+ball_roll: 2.7           # [m per m/s] how far the ball rolls per 1 m/s of shot speed.
+                         # Copy it from the "SHOT RESULT ... ball_roll:=..." line after a few shots.
+                         # Measured on 21.12: 2.4, 3.5, 4.0 (one 0.5, a ball that hit something).
+                         # With shoot 0.70: >= 2.3 shoots from the front, 1.6 - 2.3 from the corner spot.
+yaw_offset_deg: 0.0      # heading correction if the rigid body does not point to the front of the robot
+auto_yaw: true           # correct the heading offset by itself while driving straight
+
+# game
+duration: 0.0            # [s] stop after this long, 0 = no time limit (Ctrl+C always stops)
+solo: true               # true: this robot plays the ball everywhere (one robot). false: team zones
+penalty_rule: true       # true: never enter the penalty area of the other team (rule 4)
+
+shot_angle_deg: 20.0     # [deg] the striker starts a shot only when facing the shot within this (v11: 31)
+keeper_line: 0.25        # [m] the keeper slides along a line this far in front of our goal line (v21/v22: 0.35)
+
+# extra tactics of the striker: off = the base striker. Switch on one at a time to test it.
+cutback: false           # ball in the corner beside their area: pull it back out in front of the area, then shoot
+keeper_aim: false        # an opponent in front of their goal: aim at the corner away from it first
+
+# the ball: the name of its rigid body in the camera software (the lab: ball). Empty = guess: a rigid body
+# with "ball" in its name, else a low rigid body that is not a robot. Markers named ball and loose markers
+# are used when the rigid body is not seen. The bridge prints the names of the rigid bodies it sees.
+ball_body: ball
+use_markers: false       # true: also read /mocap/markers (named or loose ball markers); heavy for the Pi
+
+# topics: empty = found automatically
+cmd_topic: ""            # velocity topic of the robot driver (pi1 Kobuki: /commands/velocity)
+rigid_topic: ""          # /mocap/rigid_bodies, else /rigid_bodies
+markers_topic: ""        # /mocap/markers, else /markers

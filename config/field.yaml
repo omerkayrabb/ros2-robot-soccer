@@ -1,0 +1,22 @@
+# The real field, in metres, in the field frame: origin at the centre, +x to the east goal.
+# Values come from the probe measurements in EE451_Phase2 (calibration.yaml and field.yaml).
+/**:
+  ros__parameters:
+    # mocap -> field transform
+    origin_x: -0.5539452787488699
+    origin_y: 0.5397346019744873
+    field_angle: -1.576772192944496
+    field:
+      boundary: [3.001, -1.780, 2.977, 1.779, 2.273, 2.456,
+                 -2.276, 2.450, -2.986, 1.781, -2.986, -1.781,
+                 -2.249, -2.448, 2.273, -2.456]
+    # red defends west (-x) and attacks east, blue the other way round.
+    # The robot lists are filled in by the launch file.
+    # New format (23.12): goal 2.8 m wide (1.40 m to each side of the goal centre), penalty area
+    # 0.495 m deep from the goal wall and 3.52 m wide (1.76 m to each side), symmetric about the goal centre.
+    red:
+      goal_line: [-3.003, -1.400, -3.003, 1.400]
+      penalty_area: [-3.020, -1.760, -2.508, 1.760]
+    blue:
+      goal_line: [3.003, -1.400, 3.003, 1.400]
+      penalty_area: [2.508, -1.760, 3.020, 1.760]
